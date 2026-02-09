@@ -1,65 +1,118 @@
-import Image from "next/image";
+export default function Page() {
 
-export default function Home() {
+  const shoes = [
+    {name:"Luxury Sneakers",price:"$120",img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"},
+    {name:"Running Shoes",price:"$95",img:"https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=600"},
+    {name:"White Sneakers",price:"$110",img:"https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=600"},
+    {name:"Sport Shoes",price:"$85",img:"https://images.unsplash.com/photo-1519741497674-611481863552?w=600"}
+  ];
+
+  const dresses = [
+    {name:"Fashion Dress",price:"$70",img:"https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=600"},
+    {name:"Modern Outfit",price:"$90",img:"https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=600"},
+    {name:"Luxury Style",price:"$120",img:"https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600"}
+  ];
+
+  const gallery = [
+    "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600",
+    "https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=600",
+    "https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=600",
+    "https://images.unsplash.com/photo-1520975693419-3dff6e8d1b64?w=600",
+    "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=600",
+    "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=600",
+    "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=600",
+    "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600"
+  ];
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="bg-black text-white min-h-screen">
+
+      {/* HERO */}
+      <section className="text-center py-24">
+        <h1 className="text-6xl font-bold">Luxury Fashion Store</h1>
+        <p className="text-gray-400 mt-4">Unique Online Shopping Experience</p>
+      </section>
+
+      {/* ABOUT */}
+      <section className="max-w-5xl mx-auto text-center p-8">
+        <h2 className="text-3xl mb-4">About Brand</h2>
+        <p className="text-gray-400">
+          Premium fashion brand providing shoes, dressing collections and
+          luxury modern styles. Easy online shopping with stylish experience.
+        </p>
+      </section>
+
+      {/* SHOES */}
+      <section className="max-w-6xl mx-auto p-6">
+        <h2 className="text-3xl text-center mb-10">Shoes Collection</h2>
+        <div className="grid md:grid-cols-4 gap-6">
+          {shoes.map((item,i)=>(
+            <div key={i} className="bg-gray-900 p-4 rounded-xl">
+              <img src={item.img} className="h-48 w-full object-cover rounded"/>
+              <h3 className="mt-3">{item.name}</h3>
+              <p className="text-green-400">{item.price}</p>
+            </div>
+          ))}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* DRESSES */}
+      <section className="max-w-6xl mx-auto p-6">
+        <h2 className="text-3xl text-center mb-10">Dressing Collection</h2>
+        <div className="grid md:grid-cols-3 gap-6">
+          {dresses.map((item,i)=>(
+            <div key={i} className="bg-gray-900 p-4 rounded-xl">
+              <img src={item.img} className="h-48 w-full object-cover rounded"/>
+              <h3 className="mt-3">{item.name}</h3>
+              <p className="text-green-400">{item.price}</p>
+            </div>
+          ))}
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* WRITING SKILLS */}
+      <section className="bg-gray-950 p-10">
+        <h2 className="text-3xl text-center mb-6">Writing Skills</h2>
+        <div className="grid md:grid-cols-3 gap-6 text-center">
+          <div>Content Writing</div>
+          <div>SEO Writing</div>
+          <div>Creative Writing</div>
+          <div>Fashion Copywriting</div>
+          <div>Storytelling</div>
+          <div>Blog Writing</div>
+        </div>
+      </section>
+
+      {/* BIG GALLERY */}
+      <section className="max-w-6xl mx-auto p-10">
+        <h2 className="text-3xl text-center mb-8">Gallery</h2>
+        <div className="grid md:grid-cols-4 gap-4">
+          {gallery.map((img,i)=>(
+            <img key={i} src={img} className="h-60 w-full object-cover rounded-xl"/>
+          ))}
+        </div>
+      </section>
+
+      {/* REVIEWS */}
+      <section className="text-center p-12 bg-gray-900">
+        <h2 className="text-3xl mb-4">Customer Reviews</h2>
+        <p className="text-gray-400">Amazing quality and beautiful design!</p>
+      </section>
+
+      {/* ONLINE SHOPPING */}
+      <section className="text-center p-12">
+        <h2 className="text-3xl">Online Shopping Steps</h2>
+        <p className="text-gray-400 mt-4">
+          Select Product → Add to Cart → Checkout → Delivery
+        </p>
+      </section>
+
+      {/* CONTACT */}
+      <section className="bg-gray-950 text-center p-12">
+        <h2 className="text-3xl">Contact</h2>
+        <p className="text-gray-400 mt-3">email@fashion.com</p>
+      </section>
+
+    </main>
   );
 }
